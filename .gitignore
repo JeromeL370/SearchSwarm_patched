@@ -1,0 +1,36 @@
+# 环境配置 — 仅忽略无后缀的 .env（默认激活文件），.env.* 作为模板提交
+.env
+
+# 推理结果与日志（体积大，可复现生成）
+results/
+log/
+_checkpoints/
+_readable/
+
+# 分析管道产物
+**/analysis_pipeline/outputs/
+**/analysis_pipeline/models/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# 运行时临时文件
+max_workers_control.txt
+backstop.log
+
+# IDE / 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

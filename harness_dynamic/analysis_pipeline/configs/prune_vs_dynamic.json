@@ -1,0 +1,38 @@
+{
+  "analysis_name": "deepseek_v4_flash_50_prune_vs_dynamic",
+  "output_dir": "outputs/deepseek_v4_flash_50_prune_vs_dynamic",
+  "runs": [
+    {
+      "name": "prune",
+      "path": "../../../harness_prune/results/deepseek-v4-flash_deepsearch_2505_50_swarm_prune_v2",
+      "role": "baseline",
+      "type": "swarm_prune",
+      "judge": "existing_scored_jsonl"
+    },
+    {
+      "name": "dynamic",
+      "path": "../../results/deepseek-v4-flash_deepsearch_2505_50_swarm_dynamic",
+      "role": "candidate",
+      "type": "swarm_dynamic",
+      "judge": "existing_scored_jsonl"
+    }
+  ],
+  "comparison": {
+    "baseline": "prune",
+    "candidate": "dynamic"
+  },
+  "semantic_similarity": {
+    "enabled": false,
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "device": "auto",
+    "local_files_only": false,
+    "batch_size": 16,
+    "fail_on_unavailable": false
+  },
+  "thresholds": {
+    "easy_cost_quantile": 0.5,
+    "hard_cost_quantile": 0.75,
+    "over_delegation_subagents": 2,
+    "under_delegation_subagents": 0
+  }
+}

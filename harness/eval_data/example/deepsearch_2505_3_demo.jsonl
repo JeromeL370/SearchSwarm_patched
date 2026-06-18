@@ -1,0 +1,3 @@
+{"task_id": "xbench-82", "task_question": "国家A是位于欧洲心脏地带的工业强国，2025年5月国家A与东南亚国家B签署防务协议扩大双边合作。国家B的国果是什么？", "ground_truth": "芒果", "file_name": "", "metadata": {"source": "DeepSearch-2505.csv", "type": ""}}
+{"task_id": "xbench-15", "task_question": "阿里巴巴成立时，18位创始团队成员中，姓马、姓蔡、姓张的创始人的平均年龄，保留一位小数", "ground_truth": "34.3", "file_name": "", "metadata": {"source": "DeepSearch-2505.csv", "type": ""}}
+{"task_id": "xbench-4", "task_question": "B站Up主HOPICO对方大同的专访视频获得了第多少期的每周必看？", "ground_truth": "292", "file_name": "", "metadata": {"source": "DeepSearch-2505.csv", "type": ""}}

@@ -1,0 +1,38 @@
+{
+  "analysis_name": "deepseek_v4_flash_50_swarm_vs_prune_v2_semantic",
+  "output_dir": "outputs/deepseek_v4_flash_50_swarm_vs_prune_v2_semantic",
+  "runs": [
+    {
+      "name": "swarm",
+      "path": "../../../harness/results/deepseek-v4-flash_deepsearch_2505_50_swarm",
+      "role": "baseline",
+      "type": "swarm",
+      "judge": "existing_scored_jsonl"
+    },
+    {
+      "name": "prune",
+      "path": "../../results/deepseek-v4-flash_deepsearch_2505_50_swarm_prune_v2",
+      "role": "candidate",
+      "type": "swarm_prune",
+      "judge": "existing_scored_jsonl"
+    }
+  ],
+  "comparison": {
+    "baseline": "swarm",
+    "candidate": "prune"
+  },
+  "semantic_similarity": {
+    "enabled": true,
+    "model": "../harness/analysis_pipeline/models/paraphrase-multilingual-MiniLM-L12-v2",
+    "device": "auto",
+    "local_files_only": true,
+    "batch_size": 16,
+    "fail_on_unavailable": false
+  },
+  "thresholds": {
+    "easy_cost_quantile": 0.5,
+    "hard_cost_quantile": 0.75,
+    "over_delegation_subagents": 2,
+    "under_delegation_subagents": 0
+  }
+}

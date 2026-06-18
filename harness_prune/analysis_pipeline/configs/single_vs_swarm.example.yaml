@@ -1,0 +1,32 @@
+analysis_name: deepseek_v4_flash_50_single_vs_swarm
+output_dir: outputs/deepseek_v4_flash_50_single_vs_swarm
+
+runs:
+  - name: single
+    path: ../../results/deepseek-v4-flash_deepsearch_2505_50_single
+    role: baseline
+    type: single
+    judge: existing_scored_jsonl
+  - name: swarm
+    path: ../../results/deepseek-v4-flash_deepsearch_2505_50_swarm
+    role: candidate
+    type: swarm
+    judge: existing_scored_jsonl
+
+comparison:
+  baseline: single
+  candidate: swarm
+
+semantic_similarity:
+  enabled: false
+  model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  device: auto
+  local_files_only: false
+  batch_size: 16
+  fail_on_unavailable: false
+
+thresholds:
+  easy_cost_quantile: 0.50
+  hard_cost_quantile: 0.75
+  over_delegation_subagents: 2
+  under_delegation_subagents: 0
